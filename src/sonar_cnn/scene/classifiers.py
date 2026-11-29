@@ -6,6 +6,12 @@ epoch) and scoring (pooled accuracy, macro-F1, per-class recall) are those of MC
 mcnn_cv.py, so the three networks differ only in architecture. Trained from scratch
 like MCNN (main setting); the first convolution takes one grey channel.
 
+Stronger references (runs aug_*, all with --aug): ResNet-18 from scratch (resnet18) and
+MobileNetV3-Small / ResNet-18 initialised from torchvision's ImageNet weights (mnv3s_pt,
+resnet18_pt; first conv = sum of the RGB kernels, new 10-class output layer, whole network
+fine-tuned with the same recipe; inputs are grey / 255 without ImageNet normalisation).
+  uv run python -m sonar_cnn.scene.classifiers train --arch resnet18_pt --aug --prefix aug
+
   uv run --extra baselines python -m sonar_cnn.scene.classifiers train --arch mnv3s --seeds 0 1 2
   uv run --extra baselines python -m sonar_cnn.scene.classifiers summary --arch mnv3s
   uv run --extra baselines python -m sonar_cnn.scene.classifiers cost      # params, MACs
@@ -26,9 +32,36 @@ from .mcnn_cv import MCNN, PAD, ROOT, object_crops, pad, predict, scores
 from .macs import count_macs, count_params
 
 
-def make(arch, n_classes=10, canvas=PAD):
+def grey_conv(c, pretrained):
+    """1-channel copy of conv c; with pretrained weights the RGB kernels are summed, so a grey
+    image x gives the same response as the RGB image (x, x, x)."""
+    g = nn.Conv2d(1, c.out_channels, c.kernel_size, c.stride, c.padding, bias=c.bias is not None)
+    if pretrained:
+        with torch.no_grad():
+            g.weight.copy_(c.weight.sum(1, keepdim=True))
+            if c.bias is not None:
+                g.bias.copy_(c.bias)
+    return g
+
+
+def make(arch, n_classes=10, canvas=PAD, load_weights=True):
+    """load_weights=False builds the ImageNet-pretrained archs (*_pt) without downloading the
+    weights (enough for parameter and MAC counts)."""
     import torchvision
 
+    if arch in ("mnv3s_pt", "resnet18", "resnet18_pt"):  # stronger references (results/scene_cv/aug_*)
+        pt = arch.endswith("_pt") and load_weights
+        if arch.startswith("mnv3s"):
+            w = torchvision.models.MobileNet_V3_Small_Weights.IMAGENET1K_V1 if pt else None
+            m = torchvision.models.mobilenet_v3_small(weights=w)
+            m.features[0][0] = grey_conv(m.features[0][0], pt)
+            m.classifier[3] = nn.Linear(m.classifier[3].in_features, n_classes)
+        else:
+            w = torchvision.models.ResNet18_Weights.IMAGENET1K_V1 if pt else None
+            m = torchvision.models.resnet18(weights=w)
+            m.conv1 = grey_conv(m.conv1, pt)
+            m.fc = nn.Linear(m.fc.in_features, n_classes)
+        return m
     if arch == "mnv3s":
         m = torchvision.models.mobilenet_v3_small(weights=None, num_classes=n_classes)
         c = m.features[0][0]
@@ -176,7 +209,7 @@ def cmd_summary(args):
     fmt = ("mcnn_cv_s{seed}_f{k}" if args.arch == "mcnn" and args.prefix == "cls"
            else args.prefix + "_{arch}_s{seed}_f{k}")
     s = summarize(args.arch, args.seeds, fmt)
-    m = make(args.arch, canvas=args.canvas)
+    m = make(args.arch, canvas=args.canvas, load_weights=False)
     s |= {"params": count_params(m), "macs_per_crop": count_macs(m, torch.zeros(1, 1, args.canvas, args.canvas))}
     print(f"{args.arch}: acc {100 * s['acc_mean']:.2f} +- {100 * (s['acc_sd'] or 0):.2f}  macro-F1 "
           f"{100 * s['macro_f1_mean']:.2f} +- {100 * (s['macro_f1_sd'] or 0):.2f}  per fold "
@@ -195,11 +228,15 @@ def cmd_cost(args):
         print(f"{arch:10s} params {count_params(m):>10,}  MACs/crop {count_macs(m, torch.zeros(1, 1, PAD, PAD)) / 1e6:8.1f} M")
 
 
+ARCHS = ["mnv3s", "shufv2x05", "mcnn", "mcnn_t2", "mcnn_t2_bn", "mcnn_t2_gap", "mcnn_t2_bn_gap",
+         "mnv3s_pt", "resnet18", "resnet18_pt"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(required=True)
     t = sub.add_parser("train")
-    t.add_argument("--arch", required=True, choices=["mnv3s", "shufv2x05", "mcnn", "mcnn_t2", "mcnn_t2_bn", "mcnn_t2_gap", "mcnn_t2_bn_gap"])
+    t.add_argument("--arch", required=True, choices=ARCHS)
     t.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     t.add_argument("--epochs", type=int, default=30)
     t.add_argument("--bs", type=int, default=32)
@@ -211,7 +248,7 @@ def main():
     t.add_argument("--prefix", default="cls", help="run-name prefix, e.g. rcls for the random split (MCNN_SPLIT)")
     t.set_defaults(func=cmd_train)
     s = sub.add_parser("summary")
-    s.add_argument("--arch", required=True, choices=["mnv3s", "shufv2x05", "mcnn", "mcnn_t2", "mcnn_t2_bn", "mcnn_t2_gap", "mcnn_t2_bn_gap"])
+    s.add_argument("--arch", required=True, choices=ARCHS)
     s.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     s.add_argument("--prefix", default="cls")
     s.add_argument("--canvas", type=int, default=PAD)

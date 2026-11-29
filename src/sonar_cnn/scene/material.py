@@ -12,6 +12,7 @@ ten-class scores.
 MCNN runs: --mcnn mcnn_t2 (default; design-table pooling, runs cls_mcnn_t2_* / rcls_mcnn_t2_*)
 or --mcnn mcnn (2x2-pooling variant, runs mcnn_cv_* / rcls_mcnn_*).
   uv run python -m sonar_cnn.scene.material --ablation       # ablation V0-V5 -> results/ablation/material_summary.json
+  uv run python -m sonar_cnn.scene.material --refs           # stronger references (aug_*) -> results/scene_cv/aug_material_summary.json
 """
 import argparse
 import json
@@ -56,8 +57,12 @@ def main():
     ap.add_argument("--random", action="store_true", help="score the random-split runs (rcls_*)")
     ap.add_argument("--mcnn", choices=["mcnn_t2", "mcnn"], default="mcnn_t2", help="which MCNN runs to score")
     ap.add_argument("--ablation", action="store_true", help="score the six ablation variants (results/ablation/)")
+    ap.add_argument("--refs", action="store_true", help="score the augmented reference classifiers (aug_*) and V0/V1")
     args = ap.parse_args()
-    if args.ablation:
+    if args.refs:
+        prefixes = ("cls_mcnn_t2", "abl_aug_mcnn_t2", "aug_mnv3s", "aug_shufv2x05", "aug_resnet18", "aug_mnv3s_pt",
+                    "aug_resnet18_pt")
+    elif args.ablation:
         prefixes = ("cls_mcnn_t2", "abl_aug_mcnn_t2", "abl_mcnn_t2_bn", "abl_mcnn_t2_gap", "abl_aug_mcnn_t2_bn_gap",
                     "abl_aug_c160_mcnn_t2_bn_gap")
     elif args.random:
@@ -72,7 +77,8 @@ def main():
         out[pre] = {k: (100 * np.mean([r[k] for r in rows]), 100 * np.std([r[k] for r in rows], ddof=1))
                     for k in ("acc", "micro_recall", "micro_precision", "micro_f1", "other_recall")}
         print(pre, {k: f"{m:.1f}±{s:.1f}" for k, (m, s) in out[pre].items()}, "n", rows[0]["n"])
-    dest = (ROOT / "results" / "ablation" / "material_summary.json" if args.ablation else
+    dest = (ROOT / "results" / "scene_cv" / "aug_material_summary.json" if args.refs else
+            ROOT / "results" / "ablation" / "material_summary.json" if args.ablation else
             ROOT / "results" / "scene_cv" / ("rcls_material_summary.json" if args.random else "cls_material_summary.json"))
     dest.write_text(json.dumps(out, indent=1))
     print(f"wrote {dest.relative_to(ROOT)}")
