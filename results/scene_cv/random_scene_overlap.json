@@ -1,0 +1,18 @@
+{
+ "percent_of_test_frames_in_a_training_scene": {
+  "random_folds_v1": [
+   90.2,
+   94.1,
+   93.0,
+   92.2,
+   96.0
+  ],
+  "scene_folds_v1": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}
