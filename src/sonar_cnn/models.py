@@ -50,7 +50,7 @@ class MCNNTable2(nn.Module):
     table's 20x20 and 10x10 maps, and conv6 (2x2) has no padding, giving 10 -> 9. conv1-3 use
     padding 2: the table lists padding 1 for conv2-3 but output sizes 77 and 39, which need
     padding 2. A ReLU follows every convolution, as in MCNN above (the table lists one ReLU,
-    after conv6). Output sizes: 305 -> 153 -> 77 -> 39 -> 20 -> 20 -> 20 -> 10 -> 9;
+    after conv6; the authors confirmed a ReLU after every convolution). Output sizes: 305 -> 153 -> 77 -> 39 -> 20 -> 20 -> 20 -> 10 -> 9;
     same parameter count as MCNN (2,797,706).
     """
 
