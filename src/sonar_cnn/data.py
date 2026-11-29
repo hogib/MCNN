@@ -28,7 +28,7 @@ def load_images(root: Path = DATA_ROOT):
 
 
 class FixedPadDataset(Dataset):
-    """Center zero-pad every image to size x size, as the paper does.
+    """Center zero-pad every image to size x size (MCNN input).
 
     silhouette=True replaces the sonar content with 1s, so the only information
     left is where the image ends and the zero border begins. It's a probe for

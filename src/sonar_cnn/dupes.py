@@ -126,7 +126,7 @@ def main():
     out["consecutive_median"] = float(np.median(cons))
     out["random_same_class_median"] = float(np.median(rand_same))
 
-    # Q2: random split (the paper's protocol) vs contiguous block split.
+    # Q2: stratified random split vs contiguous block split.
     print("\nNearest training image for each test image (80/20):")
     rows = []
     for name, splits in [

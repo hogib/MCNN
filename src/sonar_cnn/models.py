@@ -4,13 +4,13 @@ import torch.nn.functional as F
 
 
 class MCNN(nn.Module):
-    """MCNN from Çimen & Bolat, Table 2, for 305x305 inputs.
+    """Exploratory MCNN variant with 2x2 max pooling, for 305x305 inputs (not the model of the paper;
+    see MCNNTable2).
 
     Three 5x5/32/stride-2 convs, maxpool, two 3x3/64 convs, maxpool, a 2x2/128
-    conv, BN, ReLU, FC-256, FC-10. The paper only mentions one ReLU (after conv6).
-    We add a ReLU after every conv, assuming the others were left out of the text.
-    Output sizes: 305 -> 153 -> 77 -> 39 -> 19 -> 19 -> 19 -> 9 -> 9, giving the
-    paper's 9x9x128 feature map and about 2.8M parameters.
+    conv, BN, ReLU, FC-256, FC-10, with a ReLU after every conv.
+    Output sizes: 305 -> 153 -> 77 -> 39 -> 19 -> 19 -> 19 -> 9 -> 9, giving a
+    9x9x128 feature map and about 2.8M parameters.
     """
 
     def __init__(self, n_classes=10):
@@ -44,14 +44,12 @@ class MCNN(nn.Module):
 
 
 class MCNNTable2(nn.Module):
-    """MCNN with the pooling of the design table (Table 2 of the MCNN paper draft).
+    """MCNN, the model of the paper (model name mcnn_t2), for 305x305 inputs.
 
-    Differences from MCNN above: both max pools are 3x3 with stride 2 (padding 1), giving the
-    table's 20x20 and 10x10 maps, and conv6 (2x2) has no padding, giving 10 -> 9. conv1-3 use
-    padding 2: the table lists padding 1 for conv2-3 but output sizes 77 and 39, which need
-    padding 2. A ReLU follows every convolution, as in MCNN above (the table lists one ReLU,
-    after conv6; the authors confirmed a ReLU after every convolution). Output sizes: 305 -> 153 -> 77 -> 39 -> 20 -> 20 -> 20 -> 10 -> 9;
-    same parameter count as MCNN (2,797,706).
+    Three 5x5/32/stride-2 convs (padding 2), 3x3/stride-2 max pooling (padding 1), two 3x3/64
+    convs, 3x3/stride-2 max pooling, a 2x2/128 conv without padding, batch normalization, FC-256,
+    FC-10; a ReLU follows every convolution and FC-256. Output sizes:
+    305 -> 153 -> 77 -> 39 -> 20 -> 20 -> 20 -> 10 -> 9; 2,797,706 parameters.
     """
 
     def __init__(self, n_classes=10):

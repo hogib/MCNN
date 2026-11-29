@@ -1,10 +1,9 @@
-"""MCNN under the detector's evaluation protocol.
+"""MCNN on crops of the full frames under scene-grouped cross-validation.
 
-MCNN (Çimen & Bolat; reimplemented in ~/Projects/sonar_cnn) classifies one
-object crop, zero-padded to 305x305. Its published accuracy comes from a random
-80/20 split of the `watertank-cropped` set, where near-duplicate frames sit on
-both sides of the split. Here it is trained and tested on crops cut from the
-same full frames, with the same scene folds, as the detector:
+MCNN classifies one object crop, zero-padded to 305x305. On random 80/20 splits
+of the `watertank-cropped` set, near-duplicate frames sit on both sides of the
+split. Here it is trained and tested on crops cut from the full frames, with
+folds that keep each reconstructed recording scene on one side:
 
   crops   every annotated box of the 10 object classes (Wall excluded, as in
           watertank-cropped), cut from the 320x480 frame at native resolution
@@ -35,7 +34,7 @@ PAD = 305
 
 
 class MCNN(nn.Module):
-    """Copy of sonar_cnn.models.MCNN (paper Table 2; ReLU after every conv)."""
+    """Copy of sonar_cnn.models.MCNN (2x2-pooling variant; ReLU after every conv)."""
 
     def __init__(self, n_classes=10):
         super().__init__()
