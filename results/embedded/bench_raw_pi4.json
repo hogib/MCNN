@@ -1,0 +1,2157 @@
+{
+ "env": {
+  "machine": "aarch64",
+  "python": "3.13.5",
+  "model": "Raspberry Pi 4 Model B Rev 1.5"
+ },
+ "start": {
+  "temp": 49.6,
+  "throttled": "0x0"
+ },
+ "runs": {
+  "mcnn.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    50.70120465941727,
+    50.69381763925776,
+    50.682192461099476
+   ],
+   "mean_ms": 50.69240491992483,
+   "median_ms": 50.67882395815104,
+   "vmhwm": "61300 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 49.6,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 52.1,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 52.1,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 54.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 54.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 53.5,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    20.873151239939034,
+    20.864053098484874,
+    20.8718101400882
+   ],
+   "mean_ms": 20.86967149283737,
+   "median_ms": 20.827954984270036,
+   "vmhwm": "60948 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 53.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 57.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 57.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 58.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_int8.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    32.54076628014445,
+    32.548130739014596,
+    32.56411480018869
+   ],
+   "mean_ms": 32.55100393978258,
+   "median_ms": 32.54629351431504,
+   "vmhwm": "59640 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 51.6,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 53.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 53.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 54.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 54.5,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_int8.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    13.215276701375842,
+    13.261712600942701,
+    13.179959300905466
+   ],
+   "mean_ms": 13.218982867741337,
+   "median_ms": 13.19427345879376,
+   "vmhwm": "59708 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 54.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 56.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 58.4,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn.onnx_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    65.83305918145925,
+    65.84357440005988,
+    65.93547549797222
+   ],
+   "mean_ms": 65.87070302649711,
+   "median_ms": 65.82719850121066,
+   "vmhwm": "84536 kB",
+   "engine": "onnxruntime 1.31.1",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 53.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 54.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 56.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 56.4,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn.onnx_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    23.586718200240284,
+    23.608667440712452,
+    23.590589698869735
+   ],
+   "mean_ms": 23.595325113274157,
+   "median_ms": 23.556621046736836,
+   "vmhwm": "84668 kB",
+   "engine": "onnxruntime 1.31.1",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 60.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 60.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 59.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 59.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 62.8,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2.ncnn.param_t1": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    12.913738719653338,
+    12.930100180674344,
+    12.909924641717225
+   ],
+   "mean_ms": 12.917921180681637,
+   "median_ms": 12.90293998317793,
+   "vmhwm": "43256 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 54.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 56.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 55.0,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2.ncnn.param_t4": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    4.891771960537881,
+    4.915587138384581,
+    4.889806781429797
+   ],
+   "mean_ms": 4.899055293450753,
+   "median_ms": 4.871284996625036,
+   "vmhwm": "43284 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 53.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 56.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2_int8.ncnn.param_t1": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    8.805184639059007,
+    8.804188359063119,
+    8.806232798378915
+   ],
+   "mean_ms": 8.805201932167014,
+   "median_ms": 8.790024498011917,
+   "vmhwm": "42080 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 53.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 53.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 56.0,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2_int8.ncnn.param_t4": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    3.5344669013284147,
+    3.543456520419568,
+    3.5457165399566293
+   ],
+   "mean_ms": 3.541213320568204,
+   "median_ms": 3.520693047903478,
+   "vmhwm": "42164 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 53.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 55.5,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2.onnx_t1": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    17.81769630033523,
+    17.80474297935143,
+    17.798493339214474
+   ],
+   "mean_ms": 17.80697753963371,
+   "median_ms": 17.792290542274714,
+   "vmhwm": "65572 kB",
+   "engine": "onnxruntime 1.31.1",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 52.1,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 55.0,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2.onnx_t4": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    6.32307369960472,
+    6.326236280146986,
+    6.327791479416192
+   ],
+   "mean_ms": 6.325700486389299,
+   "median_ms": 6.313664489425719,
+   "vmhwm": "66224 kB",
+   "engine": "onnxruntime 1.31.1",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 56.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 57.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 57.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    34.694739321712404,
+    34.7284700605087,
+    34.739858580287546
+   ],
+   "mean_ms": 34.72102265416955,
+   "median_ms": 34.70781148644164,
+   "vmhwm": "54188 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 54.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 57.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    22.794454260729253,
+    22.759166879113764,
+    22.775715379975736
+   ],
+   "mean_ms": 22.77644550660625,
+   "median_ms": 22.769631003029644,
+   "vmhwm": "54228 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 56.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 56.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 58.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 58.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 60.8,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s_int8.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    40.06696679862216,
+    39.98984609963372,
+    40.01448426162824
+   ],
+   "mean_ms": 40.023765719961375,
+   "median_ms": 40.003189991693944,
+   "vmhwm": "49668 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 54.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 56.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 59.4,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s_int8.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    21.520801060833037,
+    21.490600700490177,
+    21.626516960095614
+   ],
+   "mean_ms": 21.54597290713961,
+   "median_ms": 21.4910110225901,
+   "vmhwm": "49680 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 55.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 57.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 58.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 59.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 59.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 60.8,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s.onnx_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    65.66164881922305,
+    65.98753057885915,
+    65.8571180398576
+   ],
+   "mean_ms": 65.83543247931327,
+   "median_ms": 65.71542151505128,
+   "vmhwm": "82988 kB",
+   "engine": "onnxruntime 1.31.1",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 54.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 56.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 56.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 57.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 57.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 58.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s.onnx_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    30.800149040296674,
+    31.044585639610887,
+    30.81510053947568
+   ],
+   "mean_ms": 30.886611739794414,
+   "median_ms": 30.759498476982117,
+   "vmhwm": "81716 kB",
+   "engine": "onnxruntime 1.31.1",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 57.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 60.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 62.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 63.7,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 63.7,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 64.2,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    23.07282802183181,
+    23.109674321021885,
+    23.106203940697014
+   ],
+   "mean_ms": 23.096235427850235,
+   "median_ms": 23.082871979568154,
+   "vmhwm": "46680 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 56.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 58.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 58.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 56.4,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    15.586969859432429,
+    15.528332840185612,
+    15.580857638269663
+   ],
+   "mean_ms": 15.5653867792959,
+   "median_ms": 15.540716995019466,
+   "vmhwm": "46712 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 58.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 58.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 59.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 59.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 61.8,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2_int8.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    21.48919156054035,
+    21.497586760669947,
+    21.625073761679232
+   ],
+   "mean_ms": 21.53728402762984,
+   "median_ms": 21.46707649808377,
+   "vmhwm": "49916 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 56.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 56.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 57.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2_int8.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    15.011186378542334,
+    15.046542298514396,
+    14.983470099978149
+   ],
+   "mean_ms": 15.013732925678292,
+   "median_ms": 14.993476448580623,
+   "vmhwm": "49924 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 55.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 58.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 58.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 59.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 59.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 61.8,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2.onnx_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    26.587403579615057,
+    26.58925026189536,
+    26.605094319675118
+   ],
+   "mean_ms": 26.59391605372851,
+   "median_ms": 26.574222487397492,
+   "vmhwm": "72508 kB",
+   "engine": "onnxruntime 1.31.1",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 57.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 58.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 58.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 59.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 59.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 58.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2.onnx_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    13.624460219871253,
+    13.6135339201428,
+    13.594531719572842
+   ],
+   "mean_ms": 13.610841953195632,
+   "median_ms": 13.585597509518266,
+   "vmhwm": "72968 kB",
+   "engine": "onnxruntime 1.31.1",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 56.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 59.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 58.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 60.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 60.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 62.3,
+     "throttled": "0x0"
+    }
+   ]
+  }
+ },
+ "thermal_log": [
+  {
+   "when": "before block 0",
+   "temp": 49.6,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 52.1,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 52.1,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 54.0,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 54.0,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 53.5,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 50.1,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 53.0,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 57.4,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 58.9,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 51.1,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 51.6,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 53.5,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 53.5,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 54.0,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 51.1,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 54.0,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 56.9,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 58.4,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 50.6,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 53.5,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 54.0,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 56.0,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 53.0,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 60.3,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 60.3,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 59.9,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 59.9,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 62.8,
+   "throttled": "0x0",
+   "run": "mcnn.onnx_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 53.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 54.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 56.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 52.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 53.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 56.9,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 51.6,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 53.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 53.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 56.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 52.1,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 53.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 51.6,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 52.1,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 52.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 56.9,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "mcnn_v2.onnx_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 52.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 54.0,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 51.6,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 56.9,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 56.9,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 58.9,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 58.9,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 60.8,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 53.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 54.0,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 56.0,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 59.4,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 52.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 55.5,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 58.9,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 59.9,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 59.9,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 60.8,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 54.0,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 54.5,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 56.0,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 56.0,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 58.9,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 53.0,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 60.3,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 62.3,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 63.7,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 63.7,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 64.2,
+   "throttled": "0x0",
+   "run": "mnv3s.onnx_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 55.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 56.0,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 58.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 58.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 54.0,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 58.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 58.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 59.9,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 59.9,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 61.8,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 55.0,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 56.9,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 56.9,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 57.9,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 55.0,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 55.0,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 58.9,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 58.9,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 59.9,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 59.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 61.8,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 55.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 57.4,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 58.4,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 58.4,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 59.4,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 59.4,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 58.9,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 54.0,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 56.4,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 59.9,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 58.4,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 60.8,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 60.8,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 62.3,
+   "throttled": "0x0",
+   "run": "shufv2.onnx_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 54.5,
+   "throttled": "0x0"
+  }
+ ],
+ "thermal_events": [],
+ "max_temp_c": 64.2,
+ "end": {
+  "temp": 54.5,
+  "throttled": "0x0"
+ }
+}

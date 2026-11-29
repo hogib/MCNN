@@ -1,0 +1,26 @@
+{
+ "int8_percentile": {
+  "acc": 0.29085872576177285,
+  "agree_pytorch": 0.26454293628808867
+ },
+ "int8_kl": {
+  "acc": 0.29085872576177285,
+  "agree_pytorch": 0.27285318559556787
+ },
+ "int8_aciq": {
+  "acc": 0.4889196675900277,
+  "agree_pytorch": 0.5138504155124654
+ },
+ "depthwise_fp32": {
+  "acc": 0.4307479224376731,
+  "agree_pytorch": 0.4085872576177285,
+  "n_fp32_layers": 19,
+  "n_layers": 57
+ },
+ "all_but_depthwise_fp32": {
+  "acc": 0.19529085872576177,
+  "agree_pytorch": 0.16897506925207756,
+  "n_fp32_layers": 38,
+  "n_layers": 57
+ }
+}

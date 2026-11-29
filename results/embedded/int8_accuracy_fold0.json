@@ -1,0 +1,70 @@
+{
+ "mcnn": {
+  "run": "cls_mcnn_t2_s0_f0",
+  "n_test": 722,
+  "pytorch_acc": 0.8379501385041551,
+  "ncnn_fp32": {
+   "acc": 0.8379501385041551,
+   "agree_pytorch": 1.0
+  },
+  "ncnn_int8": {
+   "acc": 0.8462603878116344,
+   "agree_pytorch": 0.9833795013850416
+  },
+  "ort_fp32": {
+   "acc": 0.8379501385041551,
+   "agree_pytorch": 1.0
+  }
+ },
+ "mcnn_v2": {
+  "run": "abl_aug_c160_mcnn_t2_bn_gap_s0_f0",
+  "n_test": 722,
+  "pytorch_acc": 0.8559556786703602,
+  "ncnn_fp32": {
+   "acc": 0.8559556786703602,
+   "agree_pytorch": 1.0
+  },
+  "ncnn_int8": {
+   "acc": 0.8462603878116344,
+   "agree_pytorch": 0.9889196675900277
+  },
+  "ort_fp32": {
+   "acc": 0.8559556786703602,
+   "agree_pytorch": 1.0
+  }
+ },
+ "mnv3s": {
+  "run": "cls_mnv3s_s0_f0",
+  "n_test": 722,
+  "pytorch_acc": 0.775623268698061,
+  "ncnn_fp32": {
+   "acc": 0.775623268698061,
+   "agree_pytorch": 1.0
+  },
+  "ncnn_int8": {
+   "acc": 0.7811634349030471,
+   "agree_pytorch": 0.9501385041551247
+  },
+  "ort_fp32": {
+   "acc": 0.775623268698061,
+   "agree_pytorch": 1.0
+  }
+ },
+ "shufv2": {
+  "run": "cls_shufv2x05_s0_f0",
+  "n_test": 722,
+  "pytorch_acc": 0.6745152354570637,
+  "ncnn_fp32": {
+   "acc": 0.6731301939058172,
+   "agree_pytorch": 0.9986149584487535
+  },
+  "ncnn_int8": {
+   "acc": 0.29085872576177285,
+   "agree_pytorch": 0.26454293628808867
+  },
+  "ort_fp32": {
+   "acc": 0.6731301939058172,
+   "agree_pytorch": 0.9986149584487535
+  }
+ }
+}

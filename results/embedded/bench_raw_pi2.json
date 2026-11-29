@@ -1,0 +1,1445 @@
+{
+ "env": {
+  "machine": "armv7l",
+  "python": "3.13.5",
+  "model": "Raspberry Pi 2 Model B Rev 1.1"
+ },
+ "start": {
+  "temp": 39.0,
+  "throttled": "0x0"
+ },
+ "runs": {
+  "mcnn.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    383.1885057804175,
+    382.85671974066645,
+    383.74887668062
+   ],
+   "mean_ms": 383.2647007339013,
+   "median_ms": 382.7616174821742,
+   "vmhwm": "52116 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 40.1,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 40.6,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 40.1,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 41.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 40.6,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 41.2,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    130.8142834994942,
+    120.37703574053012,
+    120.61145112034865
+   ],
+   "mean_ms": 123.93425678679098,
+   "median_ms": 117.39544200827368,
+   "vmhwm": "52048 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 45.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 45.5,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_int8.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    247.45490054017864,
+    247.5239030609373,
+    250.05371534032747
+   ],
+   "mean_ms": 248.34417298048115,
+   "median_ms": 247.5868230103515,
+   "vmhwm": "50348 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 42.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 42.2,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_int8.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    74.0354780794587,
+    74.2400635604281,
+    74.41046185907908
+   ],
+   "mean_ms": 74.22866783298862,
+   "median_ms": 72.0620145148132,
+   "vmhwm": "50364 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 45.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 44.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 45.5,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2.ncnn.param_t1": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    101.2959787202999,
+    101.21461810078472,
+    100.31772498041391
+   ],
+   "mean_ms": 100.94277393383284,
+   "median_ms": 101.03552701184526,
+   "vmhwm": "33872 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 42.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 42.8,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2.ncnn.param_t4": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    31.131868199445307,
+    31.51246958062984,
+    31.268194960430264
+   ],
+   "mean_ms": 31.30417758016847,
+   "median_ms": 30.40641450206749,
+   "vmhwm": "33884 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 44.4,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2_int8.ncnn.param_t1": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    66.61580960033461,
+    66.62638345966116,
+    66.5684853203129
+   ],
+   "mean_ms": 66.60355946010289,
+   "median_ms": 66.55943347141147,
+   "vmhwm": "32744 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 42.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 42.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 42.8,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mcnn_v2_int8.ncnn.param_t4": {
+   "input": [
+    1,
+    160,
+    160
+   ],
+   "ms": [
+    24.47758362046443,
+    24.247468700632453,
+    24.42873227992095
+   ],
+   "mean_ms": 24.384594867005944,
+   "median_ms": 23.952089512022212,
+   "vmhwm": "32796 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 42.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 43.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    240.8213383401744,
+    239.88304379978217,
+    240.62339729978703
+   ],
+   "mean_ms": 240.4425931465812,
+   "median_ms": 239.79391148895957,
+   "vmhwm": "44696 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 41.7,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 42.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 42.2,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 42.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 42.8,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 43.3,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    100.5891015205998,
+    115.96297738025896,
+    102.51225415966474
+   ],
+   "mean_ms": 106.35477768684116,
+   "median_ms": 97.83556999173015,
+   "vmhwm": "44756 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 45.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 45.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 46.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 46.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 47.1,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s_int8.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    313.56786391930655,
+    314.13238069973886,
+    314.1014851606451
+   ],
+   "mean_ms": 313.9339099265635,
+   "median_ms": 313.4360984840896,
+   "vmhwm": "40096 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 43.3,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 43.3,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "mnv3s_int8.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    117.70245835999958,
+    118.642409699969,
+    116.39486775966361
+   ],
+   "mean_ms": 117.57991193987739,
+   "median_ms": 113.6305425025057,
+   "vmhwm": "40124 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 45.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 46.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 47.1,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 47.1,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 47.6,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    159.28443012060598,
+    160.0578355009202,
+    160.07574097951874
+   ],
+   "mean_ms": 159.8060022003483,
+   "median_ms": 158.86335051618516,
+   "vmhwm": "37016 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 44.9,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    80.22834935924038,
+    79.74203663994558,
+    79.05547822010703
+   ],
+   "mean_ms": 79.67528807309766,
+   "median_ms": 77.00458550243638,
+   "vmhwm": "37020 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 43.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 46.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 46.0,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 46.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 46.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 46.5,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2_int8.ncnn.param_t1": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    144.97316706110723,
+    146.1447653605137,
+    144.41805927897803
+   ],
+   "mean_ms": 145.17866390019967,
+   "median_ms": 144.53113099443726,
+   "vmhwm": "40276 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 43.9,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 44.4,
+     "throttled": "0x0"
+    }
+   ]
+  },
+  "shufv2_int8.ncnn.param_t4": {
+   "input": [
+    1,
+    305,
+    305
+   ],
+   "ms": [
+    78.66029607946984,
+    76.50892762001604,
+    77.47581121977419
+   ],
+   "mean_ms": 77.54834497308669,
+   "median_ms": 74.48469952214509,
+   "vmhwm": "40300 kB",
+   "engine": "ncnn 1.0.20261020",
+   "thermal": [
+    {
+     "when": "before block 0",
+     "temp": 44.4,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 0",
+     "temp": 45.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 1",
+     "temp": 45.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 1",
+     "temp": 46.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "before block 2",
+     "temp": 46.5,
+     "throttled": "0x0"
+    },
+    {
+     "when": "after block 2",
+     "temp": 47.1,
+     "throttled": "0x0"
+    }
+   ]
+  }
+ },
+ "thermal_log": [
+  {
+   "when": "before block 0",
+   "temp": 40.1,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 40.6,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 40.1,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 41.2,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 40.6,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 41.2,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 39.5,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "mcnn.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 41.2,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 40.1,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 44.9,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "mcnn_int8.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 41.7,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 40.6,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mcnn_v2.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 41.2,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 40.1,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 43.9,
+   "throttled": "0x0",
+   "run": "mcnn_v2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 40.1,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 41.7,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 42.2,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 42.8,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 41.2,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 46.5,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 46.0,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 47.1,
+   "throttled": "0x0",
+   "run": "mnv3s.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 42.8,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 43.3,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 41.7,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 46.5,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 47.1,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 47.1,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 47.6,
+   "throttled": "0x0",
+   "run": "mnv3s_int8.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 42.2,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 44.9,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 42.8,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 43.9,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 46.0,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 46.0,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 46.5,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 46.5,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 46.5,
+   "throttled": "0x0",
+   "run": "shufv2.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 43.3,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 0",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 1",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "before block 2",
+   "temp": 43.9,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "after block 2",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t1"
+  },
+  {
+   "when": "between runs",
+   "temp": 41.7,
+   "throttled": "0x0"
+  },
+  {
+   "when": "before block 0",
+   "temp": 44.4,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 0",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 1",
+   "temp": 45.5,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 1",
+   "temp": 46.5,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "before block 2",
+   "temp": 46.5,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "after block 2",
+   "temp": 47.1,
+   "throttled": "0x0",
+   "run": "shufv2_int8.ncnn.param_t4"
+  },
+  {
+   "when": "between runs",
+   "temp": 42.8,
+   "throttled": "0x0"
+  }
+ ],
+ "thermal_events": [],
+ "max_temp_c": 47.6,
+ "end": {
+  "temp": 43.3,
+  "throttled": "0x0"
+ }
+}

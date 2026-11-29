@@ -1,0 +1,608 @@
+{
+ "models": {
+  "mcnn": {
+   "run": "cls_mcnn_t2_s0_f0",
+   "arch": "mcnn_t2",
+   "canvas": 305
+  },
+  "mcnn_v2": {
+   "run": "abl_aug_c160_mcnn_t2_bn_gap_s0_f0",
+   "arch": "mcnn_t2_bn_gap",
+   "canvas": 160
+  },
+  "mnv3s": {
+   "run": "cls_mnv3s_s0_f0",
+   "arch": "mnv3s",
+   "canvas": 305
+  },
+  "shufv2": {
+   "run": "cls_shufv2x05_s0_f0",
+   "arch": "shufv2x05",
+   "canvas": 305
+  }
+ },
+ "cost": {
+  "mcnn": {
+   "params": 2797706,
+   "macs_per_crop": 236876576,
+   "input": [
+    1,
+    305,
+    305
+   ]
+  },
+  "mcnn_v2": {
+   "params": 176714,
+   "macs_per_crop": 62409216,
+   "input": [
+    1,
+    160,
+    160
+   ]
+  },
+  "mnv3s": {
+   "params": 1527818,
+   "macs_per_crop": 102971136,
+   "input": [
+    1,
+    305,
+    305
+   ]
+  },
+  "shufv2": {
+   "params": 351610,
+   "macs_per_crop": 68090320,
+   "input": [
+    1,
+    305,
+    305
+   ]
+  }
+ },
+ "int8_accuracy_fold0": {
+  "mcnn": {
+   "run": "cls_mcnn_t2_s0_f0",
+   "n_test": 722,
+   "pytorch_acc": 0.8379501385041551,
+   "ncnn_fp32": {
+    "acc": 0.8379501385041551,
+    "agree_pytorch": 1.0
+   },
+   "ncnn_int8": {
+    "acc": 0.8462603878116344,
+    "agree_pytorch": 0.9833795013850416
+   },
+   "ort_fp32": {
+    "acc": 0.8379501385041551,
+    "agree_pytorch": 1.0
+   }
+  },
+  "mcnn_v2": {
+   "run": "abl_aug_c160_mcnn_t2_bn_gap_s0_f0",
+   "n_test": 722,
+   "pytorch_acc": 0.8559556786703602,
+   "ncnn_fp32": {
+    "acc": 0.8559556786703602,
+    "agree_pytorch": 1.0
+   },
+   "ncnn_int8": {
+    "acc": 0.8462603878116344,
+    "agree_pytorch": 0.9889196675900277
+   },
+   "ort_fp32": {
+    "acc": 0.8559556786703602,
+    "agree_pytorch": 1.0
+   }
+  },
+  "mnv3s": {
+   "run": "cls_mnv3s_s0_f0",
+   "n_test": 722,
+   "pytorch_acc": 0.775623268698061,
+   "ncnn_fp32": {
+    "acc": 0.775623268698061,
+    "agree_pytorch": 1.0
+   },
+   "ncnn_int8": {
+    "acc": 0.7811634349030471,
+    "agree_pytorch": 0.9501385041551247
+   },
+   "ort_fp32": {
+    "acc": 0.775623268698061,
+    "agree_pytorch": 1.0
+   }
+  },
+  "shufv2": {
+   "run": "cls_shufv2x05_s0_f0",
+   "n_test": 722,
+   "pytorch_acc": 0.6745152354570637,
+   "ncnn_fp32": {
+    "acc": 0.6731301939058172,
+    "agree_pytorch": 0.9986149584487535
+   },
+   "ncnn_int8": {
+    "acc": 0.29085872576177285,
+    "agree_pytorch": 0.26454293628808867
+   },
+   "ort_fp32": {
+    "acc": 0.6731301939058172,
+    "agree_pytorch": 0.9986149584487535
+   }
+  }
+ },
+ "quantize": {
+  "mcnn": {
+   "table_args": "mean=[0] norm=[0.00392156862745098] shape=[305,305,1] pixel=GRAY thread=8 method=percentile",
+   "fp32_bin_bytes": 11189832,
+   "int8_bin_bytes": 2801852
+  },
+  "mcnn_v2": {
+   "table_args": "mean=[0] norm=[0.00392156862745098] shape=[160,160,1] pixel=GRAY thread=8 method=percentile",
+   "fp32_bin_bytes": 704072,
+   "int8_bin_bytes": 180412
+  },
+  "mnv3s": {
+   "table_args": "mean=[0] norm=[0.00392156862745098] shape=[305,305,1] pixel=GRAY thread=8 method=percentile",
+   "fp32_bin_bytes": 6087264,
+   "int8_bin_bytes": 1592060
+  },
+  "shufv2": {
+   "table_args": "mean=[0] norm=[0.00392156862745098] shape=[305,305,1] pixel=GRAY thread=8 method=percentile",
+   "fp32_bin_bytes": 1390764,
+   "int8_bin_bytes": 376132
+  }
+ },
+ "int8_diagnostic_shufv2": {
+  "int8_percentile": {
+   "acc": 0.29085872576177285,
+   "agree_pytorch": 0.26454293628808867
+  },
+  "int8_kl": {
+   "acc": 0.29085872576177285,
+   "agree_pytorch": 0.27285318559556787
+  },
+  "int8_aciq": {
+   "acc": 0.4889196675900277,
+   "agree_pytorch": 0.5138504155124654
+  },
+  "depthwise_fp32": {
+   "acc": 0.4307479224376731,
+   "agree_pytorch": 0.4085872576177285,
+   "n_fp32_layers": 19,
+   "n_layers": 57
+  },
+  "all_but_depthwise_fp32": {
+   "acc": 0.19529085872576177,
+   "agree_pytorch": 0.16897506925207756,
+   "n_fp32_layers": 38,
+   "n_layers": 57
+  }
+ },
+ "pi4": {
+  "latency": {
+   "mcnn.ncnn.param_t1": {
+    "mean_ms": 50.69,
+    "median_ms": 50.68,
+    "block_ms": [
+     50.7,
+     50.69,
+     50.68
+    ],
+    "vmhwm": "61300 kB"
+   },
+   "mcnn.ncnn.param_t4": {
+    "mean_ms": 20.87,
+    "median_ms": 20.83,
+    "block_ms": [
+     20.87,
+     20.86,
+     20.87
+    ],
+    "vmhwm": "60948 kB"
+   },
+   "mcnn_int8.ncnn.param_t1": {
+    "mean_ms": 32.55,
+    "median_ms": 32.55,
+    "block_ms": [
+     32.54,
+     32.55,
+     32.56
+    ],
+    "vmhwm": "59640 kB"
+   },
+   "mcnn_int8.ncnn.param_t4": {
+    "mean_ms": 13.22,
+    "median_ms": 13.19,
+    "block_ms": [
+     13.22,
+     13.26,
+     13.18
+    ],
+    "vmhwm": "59708 kB"
+   },
+   "mcnn.onnx_t1": {
+    "mean_ms": 65.87,
+    "median_ms": 65.83,
+    "block_ms": [
+     65.83,
+     65.84,
+     65.94
+    ],
+    "vmhwm": "84536 kB"
+   },
+   "mcnn.onnx_t4": {
+    "mean_ms": 23.6,
+    "median_ms": 23.56,
+    "block_ms": [
+     23.59,
+     23.61,
+     23.59
+    ],
+    "vmhwm": "84668 kB"
+   },
+   "mcnn_v2.ncnn.param_t1": {
+    "mean_ms": 12.92,
+    "median_ms": 12.9,
+    "block_ms": [
+     12.91,
+     12.93,
+     12.91
+    ],
+    "vmhwm": "43256 kB"
+   },
+   "mcnn_v2.ncnn.param_t4": {
+    "mean_ms": 4.9,
+    "median_ms": 4.87,
+    "block_ms": [
+     4.89,
+     4.92,
+     4.89
+    ],
+    "vmhwm": "43284 kB"
+   },
+   "mcnn_v2_int8.ncnn.param_t1": {
+    "mean_ms": 8.81,
+    "median_ms": 8.79,
+    "block_ms": [
+     8.81,
+     8.8,
+     8.81
+    ],
+    "vmhwm": "42080 kB"
+   },
+   "mcnn_v2_int8.ncnn.param_t4": {
+    "mean_ms": 3.54,
+    "median_ms": 3.52,
+    "block_ms": [
+     3.53,
+     3.54,
+     3.55
+    ],
+    "vmhwm": "42164 kB"
+   },
+   "mcnn_v2.onnx_t1": {
+    "mean_ms": 17.81,
+    "median_ms": 17.79,
+    "block_ms": [
+     17.82,
+     17.8,
+     17.8
+    ],
+    "vmhwm": "65572 kB"
+   },
+   "mcnn_v2.onnx_t4": {
+    "mean_ms": 6.33,
+    "median_ms": 6.31,
+    "block_ms": [
+     6.32,
+     6.33,
+     6.33
+    ],
+    "vmhwm": "66224 kB"
+   },
+   "mnv3s.ncnn.param_t1": {
+    "mean_ms": 34.72,
+    "median_ms": 34.71,
+    "block_ms": [
+     34.69,
+     34.73,
+     34.74
+    ],
+    "vmhwm": "54188 kB"
+   },
+   "mnv3s.ncnn.param_t4": {
+    "mean_ms": 22.78,
+    "median_ms": 22.77,
+    "block_ms": [
+     22.79,
+     22.76,
+     22.78
+    ],
+    "vmhwm": "54228 kB"
+   },
+   "mnv3s_int8.ncnn.param_t1": {
+    "mean_ms": 40.02,
+    "median_ms": 40.0,
+    "block_ms": [
+     40.07,
+     39.99,
+     40.01
+    ],
+    "vmhwm": "49668 kB"
+   },
+   "mnv3s_int8.ncnn.param_t4": {
+    "mean_ms": 21.55,
+    "median_ms": 21.49,
+    "block_ms": [
+     21.52,
+     21.49,
+     21.63
+    ],
+    "vmhwm": "49680 kB"
+   },
+   "mnv3s.onnx_t1": {
+    "mean_ms": 65.84,
+    "median_ms": 65.72,
+    "block_ms": [
+     65.66,
+     65.99,
+     65.86
+    ],
+    "vmhwm": "82988 kB"
+   },
+   "mnv3s.onnx_t4": {
+    "mean_ms": 30.89,
+    "median_ms": 30.76,
+    "block_ms": [
+     30.8,
+     31.04,
+     30.82
+    ],
+    "vmhwm": "81716 kB"
+   },
+   "shufv2.ncnn.param_t1": {
+    "mean_ms": 23.1,
+    "median_ms": 23.08,
+    "block_ms": [
+     23.07,
+     23.11,
+     23.11
+    ],
+    "vmhwm": "46680 kB"
+   },
+   "shufv2.ncnn.param_t4": {
+    "mean_ms": 15.57,
+    "median_ms": 15.54,
+    "block_ms": [
+     15.59,
+     15.53,
+     15.58
+    ],
+    "vmhwm": "46712 kB"
+   },
+   "shufv2_int8.ncnn.param_t1": {
+    "mean_ms": 21.54,
+    "median_ms": 21.47,
+    "block_ms": [
+     21.49,
+     21.5,
+     21.63
+    ],
+    "vmhwm": "49916 kB"
+   },
+   "shufv2_int8.ncnn.param_t4": {
+    "mean_ms": 15.01,
+    "median_ms": 14.99,
+    "block_ms": [
+     15.01,
+     15.05,
+     14.98
+    ],
+    "vmhwm": "49924 kB"
+   },
+   "shufv2.onnx_t1": {
+    "mean_ms": 26.59,
+    "median_ms": 26.57,
+    "block_ms": [
+     26.59,
+     26.59,
+     26.61
+    ],
+    "vmhwm": "72508 kB"
+   },
+   "shufv2.onnx_t4": {
+    "mean_ms": 13.61,
+    "median_ms": 13.59,
+    "block_ms": [
+     13.62,
+     13.61,
+     13.59
+    ],
+    "vmhwm": "72968 kB"
+   }
+  },
+  "max_temp_c": 64.2,
+  "thermal_events": [],
+  "throttled_values": [
+   "0x0"
+  ],
+  "env": {
+   "machine": "aarch64",
+   "python": "3.13.5",
+   "model": "Raspberry Pi 4 Model B Rev 1.5"
+  }
+ },
+ "pi2": {
+  "latency": {
+   "mcnn.ncnn.param_t1": {
+    "mean_ms": 383.26,
+    "median_ms": 382.76,
+    "block_ms": [
+     383.19,
+     382.86,
+     383.75
+    ],
+    "vmhwm": "52116 kB"
+   },
+   "mcnn.ncnn.param_t4": {
+    "mean_ms": 123.93,
+    "median_ms": 117.4,
+    "block_ms": [
+     130.81,
+     120.38,
+     120.61
+    ],
+    "vmhwm": "52048 kB"
+   },
+   "mcnn_int8.ncnn.param_t1": {
+    "mean_ms": 248.34,
+    "median_ms": 247.59,
+    "block_ms": [
+     247.45,
+     247.52,
+     250.05
+    ],
+    "vmhwm": "50348 kB"
+   },
+   "mcnn_int8.ncnn.param_t4": {
+    "mean_ms": 74.23,
+    "median_ms": 72.06,
+    "block_ms": [
+     74.04,
+     74.24,
+     74.41
+    ],
+    "vmhwm": "50364 kB"
+   },
+   "mcnn_v2.ncnn.param_t1": {
+    "mean_ms": 100.94,
+    "median_ms": 101.04,
+    "block_ms": [
+     101.3,
+     101.21,
+     100.32
+    ],
+    "vmhwm": "33872 kB"
+   },
+   "mcnn_v2.ncnn.param_t4": {
+    "mean_ms": 31.3,
+    "median_ms": 30.41,
+    "block_ms": [
+     31.13,
+     31.51,
+     31.27
+    ],
+    "vmhwm": "33884 kB"
+   },
+   "mcnn_v2_int8.ncnn.param_t1": {
+    "mean_ms": 66.6,
+    "median_ms": 66.56,
+    "block_ms": [
+     66.62,
+     66.63,
+     66.57
+    ],
+    "vmhwm": "32744 kB"
+   },
+   "mcnn_v2_int8.ncnn.param_t4": {
+    "mean_ms": 24.38,
+    "median_ms": 23.95,
+    "block_ms": [
+     24.48,
+     24.25,
+     24.43
+    ],
+    "vmhwm": "32796 kB"
+   },
+   "mnv3s.ncnn.param_t1": {
+    "mean_ms": 240.44,
+    "median_ms": 239.79,
+    "block_ms": [
+     240.82,
+     239.88,
+     240.62
+    ],
+    "vmhwm": "44696 kB"
+   },
+   "mnv3s.ncnn.param_t4": {
+    "mean_ms": 106.35,
+    "median_ms": 97.84,
+    "block_ms": [
+     100.59,
+     115.96,
+     102.51
+    ],
+    "vmhwm": "44756 kB"
+   },
+   "mnv3s_int8.ncnn.param_t1": {
+    "mean_ms": 313.93,
+    "median_ms": 313.44,
+    "block_ms": [
+     313.57,
+     314.13,
+     314.1
+    ],
+    "vmhwm": "40096 kB"
+   },
+   "mnv3s_int8.ncnn.param_t4": {
+    "mean_ms": 117.58,
+    "median_ms": 113.63,
+    "block_ms": [
+     117.7,
+     118.64,
+     116.39
+    ],
+    "vmhwm": "40124 kB"
+   },
+   "shufv2.ncnn.param_t1": {
+    "mean_ms": 159.81,
+    "median_ms": 158.86,
+    "block_ms": [
+     159.28,
+     160.06,
+     160.08
+    ],
+    "vmhwm": "37016 kB"
+   },
+   "shufv2.ncnn.param_t4": {
+    "mean_ms": 79.68,
+    "median_ms": 77.0,
+    "block_ms": [
+     80.23,
+     79.74,
+     79.06
+    ],
+    "vmhwm": "37020 kB"
+   },
+   "shufv2_int8.ncnn.param_t1": {
+    "mean_ms": 145.18,
+    "median_ms": 144.53,
+    "block_ms": [
+     144.97,
+     146.14,
+     144.42
+    ],
+    "vmhwm": "40276 kB"
+   },
+   "shufv2_int8.ncnn.param_t4": {
+    "mean_ms": 77.55,
+    "median_ms": 74.48,
+    "block_ms": [
+     78.66,
+     76.51,
+     77.48
+    ],
+    "vmhwm": "40300 kB"
+   }
+  },
+  "max_temp_c": 47.6,
+  "thermal_events": [],
+  "throttled_values": [
+   "0x0"
+  ],
+  "env": {
+   "machine": "armv7l",
+   "python": "3.13.5",
+   "model": "Raspberry Pi 2 Model B Rev 1.1"
+  }
+ }
+}
