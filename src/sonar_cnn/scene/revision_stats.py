@@ -29,7 +29,8 @@ ALL_SEEDS = (0, 1, 2, 3, 4)
 # family -> list of (name, prefixA_arch, prefixB_arch, split)
 FAMILIES = {
     "P3 scene": [("MCNN - MobileNetV3-Small", "cls_mcnn_t2", "cls_mnv3s", "scene"),
-                 ("MCNN - ShuffleNetV2", "cls_mcnn_t2", "cls_shufv2x05", "scene")],
+                 ("MCNN - ShuffleNetV2", "cls_mcnn_t2", "cls_shufv2x05", "scene"),
+                 ("MCNN - ShuffleNetV2 (100 epochs)", "cls_mcnn_t2", "e100_shufv2x05", "scene")],
     "P3 random": [("MCNN - MobileNetV3-Small", "rcls_mcnn_t2", "rcls_mnv3s", "random"),
                   ("MCNN - ShuffleNetV2", "rcls_mcnn_t2", "rcls_shufv2x05", "random")],
     "augmented references": [(f"MCNN (V1) - {n}", "abl_aug_mcnn_t2", p, "scene") for n, p in (
