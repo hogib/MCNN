@@ -1,0 +1,51 @@
+{
+ "thumb": "32x32, mean-centred, L2-normalised; correlation = dot product",
+ "train_folds": "the three folds that are neither test (k) nor validation (k+1)",
+ "crops_in_single_frame_scenes": 101,
+ "scene": {
+  "all": {
+   "n": 2826,
+   "nn1_acc": 0.7661004953998585,
+   "median_best_corr": 0.772711843252182,
+   "share_above_0.9": 0.10438782731776362,
+   "share_above_0.95": 0.013446567586694975
+  },
+  "single_frame_scenes": {
+   "n": 101,
+   "nn1_acc": 0.7524752475247525,
+   "median_best_corr": 0.8302377462387085,
+   "share_above_0.9": 0.2871287128712871,
+   "share_above_0.95": 0.06930693069306931
+  },
+  "multi_frame_scenes": {
+   "n": 2725,
+   "nn1_acc": 0.7666055045871559,
+   "median_best_corr": 0.768124520778656,
+   "share_above_0.9": 0.09761467889908257,
+   "share_above_0.95": 0.011376146788990826
+  }
+ },
+ "random": {
+  "all": {
+   "n": 2826,
+   "nn1_acc": 0.9610757254069356,
+   "median_best_corr": 0.8950710594654083,
+   "share_above_0.9": 0.46602972399150744,
+   "share_above_0.95": 0.09943382873319179
+  },
+  "single_frame_scenes": {
+   "n": 101,
+   "nn1_acc": 0.7821782178217822,
+   "median_best_corr": 0.8507935404777527,
+   "share_above_0.9": 0.2871287128712871,
+   "share_above_0.95": 0.0594059405940594
+  },
+  "multi_frame_scenes": {
+   "n": 2725,
+   "nn1_acc": 0.9677064220183487,
+   "median_best_corr": 0.896112859249115,
+   "share_above_0.9": 0.4726605504587156,
+   "share_above_0.95": 0.10091743119266056
+  }
+ }
+}
