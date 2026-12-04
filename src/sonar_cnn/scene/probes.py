@@ -40,6 +40,30 @@ def fold_of_crops(split_file, ids):
     return np.array([f[fr] for fr, _ in ids])
 
 
+def nearest(X, y, folds):
+    best, nn = np.zeros(len(y)), np.zeros(len(y), int)
+    for k in range(5):
+        te = np.where(folds == k)[0]
+        tr = np.where((folds != k) & (folds != (k + 1) % 5))[0]
+        S = X[te] @ X[tr].T
+        j = S.argmax(1)
+        best[te], nn[te] = S[np.arange(len(te)), j], y[tr][j]
+    return best, nn
+
+
+def baseline_scores(y, nn, classes):
+    """The thumbnail 1-NN as a classifier: accuracy, macro F1 (mcnn_cv.scores) and the
+    microplastic task (material.binary_scores, Bottle excluded from the truth)."""
+    from .material import binary_scores, group_of
+    from .mcnn_cv import scores
+    acc, mf1, rec = scores(y, nn, len(classes))
+    grp = np.array([-2 if group_of(c) is None else group_of(c) for c in classes])
+    keep = grp[y] >= 0
+    p = grp[nn[keep]]
+    mp = binary_scores(grp[y[keep]], np.where(p < 0, -1, p))
+    return {"acc": acc, "macro_f1": mf1, "recall": [float(r) for r in rec], "mp_f1": mp["micro_f1"]}
+
+
 def probe(X, y, folds, mask_single):
     best, nn = np.zeros(len(y)), np.zeros(len(y), int)
     for k in range(5):
@@ -55,7 +79,7 @@ def probe(X, y, folds, mask_single):
                 "share_above_0.9": float((best[m] > 0.9).mean()), "share_above_0.95": float((best[m] > 0.95).mean())}
 
     allm = np.ones(len(y), bool)
-    return {"all": stats(allm), "single_frame_scenes": stats(mask_single), "multi_frame_scenes": stats(~mask_single)}
+    return {"all": stats(allm), "single_frame_scenes": stats(mask_single), "multi_frame_scenes": stats(~mask_single)}, nn
 
 
 def cmd_residual(args):
@@ -69,11 +93,15 @@ def cmd_residual(args):
     res = {"thumb": f"{T}x{T}, mean-centred, L2-normalised; correlation = dot product",
            "train_folds": "the three folds that are neither test (k) nor validation (k+1)",
            "crops_in_single_frame_scenes": int(single.sum()),
-           "scene": probe(X, y, fold_of_crops(SCENE, ids), single),
-           "random": probe(X, y, fold_of_crops(RANDOM, ids), single)}
+           }
+    for split, f in (("scene", SCENE), ("random", RANDOM)):
+        res[split], nn = probe(X, y, fold_of_crops(f, ids), single)
+        res[split + "_nn_baseline"] = baseline_scores(y, nn, classes)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "residual_similarity.json").write_text(json.dumps(res, indent=1))
     for split in ("scene", "random"):
+        b = res[split + "_nn_baseline"]
+        print(f"{split}: 1-NN baseline acc {100 * b['acc']:.1f} macro F1 {100 * b['macro_f1']:.1f} MP F1 {100 * b['mp_f1']:.1f}")
         for part, r in res[split].items():
             print(f"{split:6s} {part:20s} n {r['n']:5d}  1-NN acc {100 * r['nn1_acc']:5.1f}  median corr "
                   f"{r['median_best_corr']:.3f}  >0.9 {100 * r['share_above_0.9']:5.1f}%  >0.95 "
@@ -130,10 +158,52 @@ def cmd_classwise(args):
     (OUT / "classwise.json").write_text(json.dumps(out, indent=1))
 
 
+QUART = {"1-NN thumbnail": None, "MCNN": "cls_mcnn_t2", "MNv3-S": "cls_mnv3s", "MCNN (V1)": "abl_aug_mcnn_t2",
+         "MCNN-v2": "abl_aug_c160_mcnn_t2_bn_gap", "MNv3-S PT": "aug_mnv3s_pt", "ResNet-18 PT": "aug_resnet18_pt"}
+
+
+def cmd_quartiles(args):
+    """Accuracy by quartile of the test crop's best thumbnail correlation with its training folds
+    (scene folds), per model, mean over seeds; and each model's accuracy on the crops the 1-NN
+    gets wrong."""
+    crops, y, folds, ids, classes = object_crops()
+    best, nn = nearest(thumbs(crops), y, fold_of_crops(SCENE, ids))
+    pos = {tuple(i): n for n, i in enumerate(ids)}
+    q = np.quantile(best, [0, 0.25, 0.5, 0.75, 1])
+    bins = [(best >= q[a]) & ((best < q[a + 1]) if a < 3 else (best <= q[a + 1])) for a in range(4)]
+    out = {"quartile_edges": q.tolist(), "seeds": args.seeds, "models": {}}
+    for name, run in QUART.items():
+        if run is None:
+            c = (nn == y).astype(float)
+        else:
+            c, n = np.zeros(len(y)), 0
+            for seed in args.seeds:
+                paths = [ROOT / "runs" / f"{run}_s{seed}_f{k}" / "results.json" for k in range(5)]
+                if not all(p.exists() for p in paths):
+                    continue
+                n += 1
+                for p in paths:
+                    r = json.loads(p.read_text())
+                    for i, pr in zip(r["ids"], r["test_pred"]):
+                        c[pos[tuple(i)]] += pr == y[pos[tuple(i)]]
+            c /= max(n, 1)
+        out["models"][name] = {"by_quartile": [float(c[b].mean()) for b in bins],
+                               "where_1nn_wrong": float(c[nn != y].mean()), "where_1nn_right": float(c[nn == y].mean())}
+        m = out["models"][name]
+        print(f"{name:15s} " + " ".join(f"{100 * v:5.1f}" for v in m["by_quartile"])
+              + f"   1-NN wrong {100 * m['where_1nn_wrong']:5.1f}")
+    out["n_1nn_wrong"] = int((nn != y).sum())
+    (OUT / "similarity_quartiles.json").write_text(json.dumps(out, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
+    qa = None
     sub = ap.add_subparsers(required=True)
     sub.add_parser("residual").set_defaults(fn=cmd_residual)
+    qa = sub.add_parser("quartiles")
+    qa.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    qa.set_defaults(fn=cmd_quartiles)
     c = sub.add_parser("classwise")
     c.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     c.set_defaults(fn=cmd_classwise)
