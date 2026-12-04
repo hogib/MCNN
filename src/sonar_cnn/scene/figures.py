@@ -86,8 +86,10 @@ def cmd_assets(args):
         js, cs = best(i, fs)
         scored.append((cr - cs, i, jr, cr, js, cs))
     _, i, jr, cr, js, cs = max(scored)
+    # common canvas just larger than the three crops, so their relative sizes stay comparable
+    side = max(max(crops[k].shape) for k in (i, jr, js)) + 16
     for name, k in (("dup_test", i), ("dup_random", jr), ("dup_scene", js)):
-        Image.fromarray(padded(crops[k], 160)).save(FIG / f"{name}.png")
+        Image.fromarray(padded(crops[k], side)).save(FIG / f"{name}.png")
     info = {"frame": f.index, "classes": classes, "dup": {"test": ids[i], "random_match": ids[jr],
             "random_corr": cr, "scene_match": ids[js], "scene_corr": cs, "class": classes[y[i]]}}
     (FIG / "assets.json").write_text(json.dumps(info, indent=1))
