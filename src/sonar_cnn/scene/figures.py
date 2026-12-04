@@ -97,7 +97,7 @@ def cmd_assets(args):
 def cmd_confusion(args):
     cw = json.loads((ROOT / "results" / "revision" / "classwise.json").read_text())
     classes = [SHORT[c] for c in cw["classes"]]
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.3), constrained_layout=True)
+    fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.95), constrained_layout=True)
     for ax, name in zip(axs, ("MCNN", "MCNN-v2")):
         cm = np.array(cw["models"][name]["confusion_sum_over_seeds"], float)
         r = 100 * cm / cm.sum(1, keepdims=True)
@@ -105,14 +105,11 @@ def cmd_confusion(args):
         for a in range(len(classes)):
             for b in range(len(classes)):
                 if r[a, b] >= 0.5:
-                    ax.text(b, a, f"{r[a, b]:.0f}", ha="center", va="center", fontsize=6,
+                    ax.text(b, a, f"{r[a, b]:.0f}", ha="center", va="center", fontsize=7,
                             color="white" if r[a, b] > 55 else "black")
-        ax.set_xticks(range(len(classes)), classes, rotation=55, ha="right")
+        ax.set_xticks(range(len(classes)), classes, rotation=50, ha="right", rotation_mode="anchor")
         ax.set_yticks(range(len(classes)), classes if ax is axs[0] else [])
-        ax.set_xlabel("Predicted class")
-        if ax is axs[0]:
-            ax.set_ylabel("True class")
-        ax.set_title(name, fontsize=8)
+        ax.set_title(name, fontsize=9)
     fig.savefig(FIG / "confusion.pdf")
     print("confusion.pdf", cw["seeds"])
 
@@ -139,7 +136,7 @@ def cmd_curves(args):
     colors = ["#000000", "#D55E00", "#009E73", "#0072B2", "#E69F00", "#CC79A7"]  # Okabe-Ito
     styles = ["-", "-", "-", "-", "--", "--"]  # dashed: ImageNet-pretrained
     long_ = any((ROOT / "runs" / f"{r}_s0_f0" / "results.json").exists() for _, r in CURVES_LONG)
-    fig, axs = plt.subplots(1, 2 if long_ else 1, figsize=(7.0 if long_ else 3.4, 2.4), constrained_layout=True,
+    fig, axs = plt.subplots(1, 2 if long_ else 1, figsize=(6.3 if long_ else 3.4, 2.7), constrained_layout=True,
                             squeeze=False)
     ax = axs[0, 0]
     for (name, run), c, ls in zip(CURVES, colors, styles):
@@ -149,7 +146,7 @@ def cmd_curves(args):
     ax.set_xlabel("Epoch")
     ax.set_ylabel("Validation accuracy (%)")
     ax.set_title("Recipe of the study (30 epochs)", fontsize=8)
-    ax.legend(fontsize=6, frameon=False, loc="lower right")
+    ax.legend(fontsize=7, frameon=False, loc="lower right")
     ax.grid(alpha=0.25, lw=0.5)
     if long_:
         ax = axs[0, 1]
@@ -160,7 +157,7 @@ def cmd_curves(args):
         ax.axvline(30, color="0.5", lw=0.6, ls="--")
         ax.set_xlabel("Epoch")
         ax.set_title("Trained for 100 epochs (sanity check)", fontsize=8)
-        ax.legend(fontsize=6, frameon=False, loc="lower right")
+        ax.legend(fontsize=7, frameon=False, loc="lower right")
         ax.grid(alpha=0.25, lw=0.5)
     fig.savefig(FIG / "curves.pdf")
     print("curves.pdf", "with 100-epoch panel" if long_ else "30-epoch only")
@@ -169,16 +166,15 @@ def cmd_curves(args):
 def cmd_folds(args):
     crops, y, folds, ids, classes = object_crops()
     cnt = np.array([[np.sum((y == c) & (folds == k)) for k in range(5)] for c in range(len(classes))])
-    fig, ax = plt.subplots(figsize=(3.4, 2.9), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(4.2, 3.3), constrained_layout=True)
     share = cnt / cnt.sum(1, keepdims=True)
     ax.imshow(share, cmap="Blues", vmin=0, vmax=1, aspect="auto")
     for c in range(len(classes)):
         for k in range(5):
-            ax.text(k, c, str(cnt[c, k]), ha="center", va="center", fontsize=6.5,
+            ax.text(k, c, str(cnt[c, k]), ha="center", va="center", fontsize=7.5,
                     color="white" if share[c, k] > 0.55 else "black")
     ax.set_xticks(range(5), [f"Fold {k}" for k in range(5)])
     ax.set_yticks(range(len(classes)), [SHORT[c] for c in classes])
-    ax.set_title("Object images per class and scene-grouped fold", fontsize=8)
     fig.savefig(FIG / "folds.pdf")
     print("folds.pdf")
 
