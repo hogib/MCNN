@@ -102,6 +102,7 @@ def cmd_confusion(args):
     fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.95), constrained_layout=True)
     for ax, name in zip(axs, ("MCNN", "MCNN-v2")):
         cm = np.array(cw["models"][name]["confusion_sum_over_seeds"], float)
+        label = name.replace("MCNN", NAME)
         r = 100 * cm / cm.sum(1, keepdims=True)
         ax.imshow(r, cmap="Blues", vmin=0, vmax=100)
         for a in range(len(classes)):
@@ -111,14 +112,15 @@ def cmd_confusion(args):
                             color="white" if r[a, b] > 55 else "black")
         ax.set_xticks(range(len(classes)), classes, rotation=50, ha="right", rotation_mode="anchor")
         ax.set_yticks(range(len(classes)), classes if ax is axs[0] else [])
-        ax.set_title(name, fontsize=9)
+        ax.set_title(label, fontsize=9)
     fig.savefig(FIG / "confusion.pdf")
     print("confusion.pdf", cw["seeds"])
 
 
-CURVES = [("MCNN", "cls_mcnn_t2"), ("MobileNetV3-Small", "cls_mnv3s"), ("ShuffleNetV2", "cls_shufv2x05"),
-          ("MCNN (V1)", "abl_aug_mcnn_t2"), ("MobileNetV3-Small, PT", "aug_mnv3s_pt"), ("ResNet-18, PT", "aug_resnet18_pt")]
-CURVES_LONG = [("MCNN", "e100_mcnn_t2"), ("MobileNetV3-Small", "e100_mnv3s"), ("ShuffleNetV2", "e100_shufv2x05")]
+NAME = "Proposed CNN"  # placeholder display name of MCNN in the manuscript figures
+CURVES = [(NAME, "cls_mcnn_t2"), ("MobileNetV3-Small", "cls_mnv3s"), ("ShuffleNetV2", "cls_shufv2x05"),
+          (f"{NAME} (V1)", "abl_aug_mcnn_t2"), ("MobileNetV3-Small, PT", "aug_mnv3s_pt"), ("ResNet-18, PT", "aug_resnet18_pt")]
+CURVES_LONG = [(NAME, "e100_mcnn_t2"), ("MobileNetV3-Small", "e100_mnv3s"), ("ShuffleNetV2", "e100_shufv2x05")]
 
 
 def mean_curve(run, seeds):
